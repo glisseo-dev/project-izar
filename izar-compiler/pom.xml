@@ -29,7 +29,7 @@
     </dependency>
 
     <!-- Parsing, schema handling, and operation validation. Izar does not reimplement the
-         GraphQL parser. Version 25.0 comes from the Boot BOM, matching the server baseline. -->
+         GraphQL parser. The Boot BOM supplies the same version as the server. -->
     <dependency>
       <groupId>com.graphql-java</groupId>
       <artifactId>graphql-java</artifactId>

@@ -56,11 +56,10 @@
     <java.version>25</java.version>
     <maven.compiler.release>${java.version}</maven.compiler.release>
     <maven.version>3.9.16</maven.version>
-    <spring-boot.version>4.1.1</spring-boot.version>
-    <spring-shell.version>4.0.3</spring-shell.version>
-    <tomcat.version>11.0.26</tomcat.version>
-    <jackson-bom.version>3.2.3</jackson-bom.version>
-    <jackson-2-bom.version>2.22.3</jackson-2-bom.version>
+    <spring-boot.version>4.2.1</spring-boot.version>
+    <spring-shell.version>4.0.4</spring-shell.version>
+    <jackson-bom.version>3.3.1</jackson-bom.version>
+    <jackson-2-bom.version>2.23.1</jackson-2-bom.version>
 
     <!-- Maven plugin development, used by izar-maven-plugin. -->
     <maven-plugin-api.version>3.9.16</maven-plugin-api.version>
@@ -71,56 +70,29 @@
 
     <!-- Build plugins, pinned for reproducibility. -->
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-    <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
-    <maven-failsafe-plugin.version>3.6.0</maven-failsafe-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+    <maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
     <maven-plugin-plugin.version>3.16.0</maven-plugin-plugin.version>
     <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
     <frontend-maven-plugin.version>2.0.2</frontend-maven-plugin.version>
-    <flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
+    <flatten-maven-plugin.version>1.10.2</flatten-maven-plugin.version>
 
     <!-- Release profile: what Maven Central requires. -->
-    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+    <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
     <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
-    <central-publishing-maven-plugin.version>0.11.0</central-publishing-maven-plugin.version>
+    <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
 
     <!-- Frontend build toolchain. Exact package versions live in the frontend lockfile. -->
-    <node.version>v24.21.0</node.version>
-    <npm.version>11.19.0</npm.version>
+    <node.version>v24.24.0</node.version>
+    <npm.version>11.21.3</npm.version>
   </properties>
 
   <dependencyManagement>
     <dependencies>
-      <!-- Spring Boot 4.1.1 (the latest GA; nothing newer fixes this yet) still manages
-           Tomcat 11.0.24, which is affected by CVE-2026-68525, CVE-2026-65905, and
-           CVE-2026-65182 (GHSA dependabot alerts 5-10). spring-boot-dependencies is
-           imported via <scope>import</scope> rather than inherited as a <parent>, so
-           overriding ${tomcat.version} alone does not reach placeholders already resolved
-           inside that imported BOM; these entries, declared ahead of the import below, are
-           the documented workaround. Drop them once spring-boot.version moves to a release
-           that manages Tomcat >= 11.0.25. -->
-      <dependency>
-        <groupId>org.apache.tomcat.embed</groupId>
-        <artifactId>tomcat-embed-core</artifactId>
-        <version>${tomcat.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.tomcat.embed</groupId>
-        <artifactId>tomcat-embed-el</artifactId>
-        <version>${tomcat.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.tomcat.embed</groupId>
-        <artifactId>tomcat-embed-websocket</artifactId>
-        <version>${tomcat.version}</version>
-      </dependency>
-
-      <!-- Spring Boot 4.1.1 still manages Jackson 3.1.5 and 2.21.5, which are affected by
-           advisories fixed in 3.1.7 and 2.21.7 (Dependabot alerts on jackson-core and
-           jackson-databind). Same mechanism as Tomcat above: BOM imports declared ahead of the
-           Boot import win. Drop them once spring-boot.version moves to a release that manages
-           Jackson >= 3.1.7 and 2.21.7. -->
+      <!-- Import the Jackson BOMs before Boot so the patched versions take precedence. Drop these overrides once Spring Boot
+           manages at least the Jackson versions pinned above. -->
       <dependency>
         <groupId>tools.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
