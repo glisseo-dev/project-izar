@@ -119,9 +119,9 @@ README:
 
 ## Compatibility
 
-Izar targets Java 25, Spring Boot 4.1.1, Spring for GraphQL 2.0.5, and
-GraphQL Java 25.0. The root POM imports these versions from the Spring Boot
-BOM. In your application, Izar uses the Spring, Reactor, Jackson, and GraphQL
+Izar targets Java 25 and Spring Boot 4.2.1. The root POM imports Spring for
+GraphQL and GraphQL Java versions from the Spring Boot BOM. In your
+application, Izar uses the Spring, Reactor, Jackson, and GraphQL
 Java versions that your own Boot BOM resolves.
 
 ## License
